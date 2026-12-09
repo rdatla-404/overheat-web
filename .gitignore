@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.venv/
+# Trained models are build artifacts: train them in the environment that serves them.
+models/*.joblib
+models/*.json

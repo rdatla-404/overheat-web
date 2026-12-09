@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overheat Score: is this stock running hotter than normal?</title>
+  <meta name="description" content="Rank any stock against thousands of historical snapshots. Five price signals, one score, and a plain explanation of why.">
+  <meta name="theme-color" content="#100d24">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/vendor/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/vendor/uPlot.min.css">
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <script type="module" src="/assets/js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="banner" class="banner" hidden></div>
+
+  <header class="top wrap">
+    <a class="brand" href="/" aria-label="Overheat Score home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#2a1b6e"/><stop offset=".35" stop-color="#c0267a"/><stop offset=".7" stop-color="#ffb52e"/><stop offset="1" stop-color="#fff3c4"/></linearGradient></defs><circle cx="16" cy="16" r="12" fill="url(#bm)"/></svg>
+      <span>Overheat Score</span>
+    </a>
+    <nav class="top-links" aria-label="Page">
+      <a href="#method" id="link-method">How it works</a>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero wrap" id="hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <h1 id="hero-title">Is this stock running hotter than normal?</h1>
+        <p class="lead" id="lead">Enter a ticker. Five price signals are ranked against thousands of historical snapshots, and the result comes with the reasons.</p>
+
+        <form id="search" class="search" role="search" autocomplete="off">
+          <label class="sr-only" for="q">Ticker or company name</label>
+          <div class="search-field">
+            <input id="q" name="q" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" maxlength="40"
+                   placeholder="Ticker or company, like NVDA"
+                   role="combobox" aria-expanded="false" aria-controls="suggest" aria-autocomplete="list">
+            <ul id="suggest" class="suggest" role="listbox" hidden></ul>
+          </div>
+          <button type="submit" class="btn">Analyze</button>
+        </form>
+        <p class="try" id="try" hidden>Try <button type="button" data-t="NVDA">NVDA</button> <button type="button" data-t="TSLA">TSLA</button> <button type="button" data-t="KO">KO</button> <button type="button" data-t="AAPL">AAPL</button></p>
+
+        <div id="readout" class="readout" hidden></div>
+        <p id="error" class="error" role="alert" hidden></p>
+      </div>
+
+      <figure class="viewport" id="viewport">
+        <div class="viewport-frame">
+          <div id="orb" class="orb" aria-hidden="true"></div>
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <div class="viewport-state" id="orb-state">Idle</div>
+        </div>
+        <div class="scale" id="scale" aria-hidden="true"></div>
+        <figcaption class="sr-only" id="orb-caption">Thermal view. The sphere heats from indigo to white as the score rises.</figcaption>
+      </figure>
+    </section>
+
+    <div id="result" class="result" hidden></div>
+
+    <section class="sec wrap" id="method" aria-labelledby="method-title">
+      <h2 id="method-title">How the score works, and where it falls short</h2>
+      <div id="method-body" class="prose"></div>
+    </section>
+
+    <div id="status" class="sr-only" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer class="foot wrap">
+    <p class="disclaimer"><strong>Not investment advice.</strong> Overheat Score is an educational tool. It ranks how unusual and how upward-leaning a stock's recent price action is. It does not forecast prices, value companies, or know your circumstances. Past patterns do not guarantee future results.</p>
+    <p class="foot-meta" id="foot-meta"></p>
+  </footer>
+</body>
+</html>

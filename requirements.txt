@@ -1,0 +1,9 @@
+# Pinned to the versions the test suite was run against (Python 3.13).
+# scikit-learn matters most: a trained model only loads under the same minor version.
+fastapi~=0.165.2
+uvicorn[standard]~=0.54.0
+yfinance~=1.8.0
+pandas~=3.0.5
+numpy~=2.5.3
+scikit-learn~=1.9.1
+joblib~=1.6.0
